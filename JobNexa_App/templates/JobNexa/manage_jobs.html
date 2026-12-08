@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage All Jobs | JobNexa</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        nav {
+            background: #4a235a;
+            padding: 18px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            background: #f3e5f5;
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .search-box {
+            margin: 20px 0;
+        }
+
+        input {
+            padding: 10px;
+            width: 280px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button, .btn {
+            background: #6c3483;
+            color: white;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            margin: 3px;
+
+        }
+
+        .company-section {
+            margin-top: 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        }
+
+        .company-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+
+        th {
+            background: #6c3483;
+            color: white;
+        }
+
+        .actions {
+            min-width: 230px;
+        }
+
+        .delete-btn {
+            background: #c0392b;
+        }
+
+        .add-btn {
+            background: #218838;
+        }
+
+        .details-btn {
+            background: #2874a6;
+        }
+
+        .empty {
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="{% url 'open_add_job' %}">ADD NEW JOB</a>
+    <a href="{% url 'admin_home' %}">ADMIN DASHBOARD</a>
+    <a href="{% url 'signout' %}">LOGOUT</a>
+</nav>
+
+<div class="container">
+
+    <h2>Manage All Jobs</h2>
+
+    <p>View and manage job notifications posted by all companies.</p>
+
+    <!-- Company Search -->
+
+    <form method="GET"
+          action="{% url 'manage_jobs' %}"
+          class="search-box">
+
+        <input
+            type="text"
+            name="company"
+            value="{{ search_company }}"
+            placeholder="Search company name..."
+        >
+
+        <button type="submit">Search</button>
+
+        <a href="{% url 'manage_jobs' %}" class="btn">
+            Show All Jobs
+        </a>
+
+        <p>Example: Microsoft, Wipro, Accenture</p>
+
+    </form>
+
+    <hr>
+
+    {% for group in company_groups %}
+
+    <div class="company-section">
+
+        <div class="company-heading">
+
+            <h3>{{ group.company_name }}</h3>
+
+            <strong>{{ group.role_count }} Roles</strong>
+
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Role</th>
+                    <th>Openings</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Operations</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for job in group.jobs %}
+
+                <tr>
+
+                    <td>{{ job.job_title }}</td>
+
+                    <td>{{ job.job_role }}</td>
+
+                    <td>{{ job.number_of_openings }}</td>
+
+                    <td>{{ job.job_location }}</td>
+
+                    <td>{{ job.job_status }}</td>
+
+                    <td class="actions">
+
+                        <a href="{% url 'admin_job_details' job.id %}"
+                           class="btn details-btn">
+                            View Details
+                        </a>
+
+                        <a href="{% url 'open_update_job' job.id %}"
+                           class="btn">
+                            Update
+                        </a>
+
+                        <form method="POST"
+                              action="{% url 'delete_job' job.id %}"
+                              style="display:inline;"
+                              onsubmit="return confirm('Are you sure you want to delete this job?');">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="delete-btn">
+                                Delete
+                            </button>
+
+                        </form>
+
+                        <a href="{% url 'applicants' job.id %}"
+                           class="btn">
+                            View Applicants
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6">No jobs available.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <br>
+
+        <a href="{% url 'open_add_job' %}?company={{ group.company_name|urlencode }}"
+           class="btn add-btn">
+            + Add New Role
+        </a>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty">
+        <h3>No jobs found</h3>
+        <p>Try another company name or post a new job.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

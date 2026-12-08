@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Job | JobNexa</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body style="background:#f3e5f5;">
+
+    <h2>Post New Job Role</h2>
+
+    <nav>
+        <a href="{% url 'add_job' %}">ADD NEW JOB</a>
+        <a href="{% url 'admin_home' %}">ADMIN DASHBOARD</a>
+        <a href="{% url 'signout' %}">LOGOUT</a>
+    </nav>
+
+    <form method="POST" action="{% url 'add_job' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+
+        <label>Job Title</label><br>
+        <input type="text" name="job_title" required><br><br>
+
+        <label>Company Name</label><br>
+        <input type="text"
+               name="company_name"
+               value="{{ company_name }}"
+               required><br><br>
+        <div class="form-group">
+            <label>Company Logo</label>
+            <input type="file"
+                name="company_logo"
+                accept="image/*">
+        </div>
+
+        <label>Company Website</label>
+        <input type="url"
+            name="company_url"
+            value="{{ job.company_url|default:'' }}"
+            placeholder="https://www.company.com">
+
+        <label>Job Role</label><br>
+        <input type="text" name="job_role" required><br><br>
+
+        <label>Required Skills</label><br>
+        <input type="text" name="required_skills" required><br><br>
+
+        <label>Job Description</label><br>
+        <textarea name="job_description" required></textarea><br><br>
+
+        <label>Experience Required</label><br>
+        <input type="text" name="experience_required" required><br><br>
+
+        <label>Job Location</label><br>
+        <input type="text" name="job_location" required><br><br>
+
+        <label>Employment Type</label><br>
+        <select name="employment_type">
+            <option value="Full-Time">Full-Time</option>
+            <option value="Part-Time">Part-Time</option>
+            <option value="Internship">Internship</option>
+        </select><br><br>
+
+        <label>Salary Package</label><br>
+        <input type="text" name="salary_package" required><br><br>
+
+        <label>Number of Openings</label><br>
+        <input type="number" name="number_of_openings"
+               min="1" value="1" required><br><br>
+
+        <label>Application Deadline</label><br>
+        <input type="date" name="application_deadline"><br><br>
+
+        <label>Apply Link</label><br>
+        <input type="url" name="apply_link"><br><br>
+
+        <button type="submit">POST NEW ROLE</button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'manage_jobs' %}">Manage Posted Jobs</a>
+
+</body>
+</html>

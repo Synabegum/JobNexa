@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Applicants | JobNexa</title>
+</head>
+
+<body style="background: #f3e5f5;">
+
+    <h2>Applicants for {{ job.job_title }}</h2>
+
+    <p>Company: {{ job.company_name }}</p>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Applied Date</th>
+            <th>Current Status</th>
+            <th>Update Status</th>
+        </tr>
+
+        {% for application in applicant_list %}
+
+            <tr>
+
+                <td>{{ application.applicant.username }}</td>
+
+                <td>{{ application.applicant.email }}</td>
+
+                <td>{{ application.applicant.phone }}</td>
+
+                <td>{{ application.applied_date|date:"d-m-Y" }}</td>
+
+                <td>{{ application.application_status }}</td>
+
+                <td>
+
+                    <form method="POST"
+                          action="{% url 'update_application_status' application.id %}">
+
+                        {% csrf_token %}
+
+                        <select name="application_status">
+
+                            {
+                                'job': job,
+                                'applicant_list': applicant_list,
+                                'status_choices': JobApplication.STATUS_CHOICES
+                            }
+
+                            {% for value, label in status_choices %}
+
+                                <option value="{{ value }}"
+                                    {% if application.application_status == value %}
+                                        selected
+                                    {% endif %}>
+
+                                    {{ label }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <button type="submit">Update</button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+        {% empty %}
+
+            <tr>
+                <td colspan="6">No applicants yet.</td>
+            </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Applications | JobNexa</title>
+</head>
+
+<body style="background: #f3e5f5;">
+
+    <h2>My Job Applications</h2>
+
+    <a href="{% url 'jobseeker_home' %}">Find More Jobs</a>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Applied Date</th>
+            <th>Application Status</th>
+        </tr>
+
+        {% for application in applications %}
+
+            <tr>
+
+                <td>{{ application.job.job_title }}</td>
+
+                <td>{{ application.job.company_name }}</td>
+
+                <td>{{ application.applied_date|date:"d-m-Y" }}</td>
+
+                <td>{{ application.application_status }}</td>
+
+            </tr>
+
+        {% empty %}
+
+            <tr>
+                <td colspan="4">
+                    You haven't applied for any jobs yet.
+                </td>
+            </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

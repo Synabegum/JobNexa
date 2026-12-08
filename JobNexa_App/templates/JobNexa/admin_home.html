@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard | JobNexa</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3e5f5;
+            margin: 0;
+        }
+
+        nav {
+            background: #4a235a;
+            padding: 18px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            width: 190px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .card h2 {
+            color: #6c3483;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="{% url 'add_job' %}">ADD NEW JOB</a>
+    <a href="{% url 'admin_home' %}">ADMIN DASHBOARD</a>
+    <a href="{% url 'signout' %}">LOGOUT</a>
+</nav>
+
+<div class="container">
+
+    <h2>Welcome to JobNexa Admin Dashboard</h2>
+    <p>Manage companies, job notifications and candidates.</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Jobs</h3>
+            <h2>{{ total_jobs }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Active Jobs</h3>
+            <h2>{{ active_jobs }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Applicants</h3>
+            <h2>{{ total_applicants }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Pending Applications</h3>
+            <h2>{{ pending_applications }}</h2>
+        </div>
+
+    </div>
+
+    <br>
+
+    <a href="{% url 'manage_jobs' %}">
+        <button>Manage All Jobs</button>
+    </a>
+
+</div>
+
+</body>
+</html>

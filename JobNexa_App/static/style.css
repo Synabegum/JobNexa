@@ -1,0 +1,28 @@
+* {
+    margin: 10px;
+    padding: 5px;
+    box-sizing: border-box;
+    background-color: #f5f5f5;
+}
+h2 {
+    color: rgb(18, 8, 204);
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+}
+p {
+    color: black;
+    text-align: left;
+    font: 1em sans-serif;
+ }
+
+
+button {
+    color: white;
+    background-color: green;
+    border-radius: 5px;
+    border: 1px solid black;
+    width: 150px;
+    height: 50px;
+}
+

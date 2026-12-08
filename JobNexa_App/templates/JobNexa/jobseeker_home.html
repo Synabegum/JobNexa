@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobSeeker Dashboard | JobNexa</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f0f8;
+            color: #333;
+        }
+
+        .header {
+            background: #4a235a;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #eadcf0;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1500px;
+            margin: 25px auto;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .welcome-section h2 {
+            color: #4a235a;
+            margin-bottom: 8px;
+        }
+
+        .welcome-section p {
+            color: #666;
+        }
+
+        .quick-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .quick-links a {
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 7px;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .saved-link {
+            background: #73518c;
+        }
+
+        .applications-link {
+            background: #9476a8;
+        }
+
+        .logout-link {
+            background: #b34b64;
+        }
+
+        .company-logo {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            padding: 5px;
+            background: white;
+        }
+
+        .logo-cell {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .company-website {
+            display: inline-block;
+            margin-top: 6px;
+            color: #6b3fa0;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .company-website:hover {
+            text-decoration: underline;
+        }
+
+        .search-section {
+            background: white;
+            margin-top: 22px;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .search-section h3 {
+            color: #4a235a;
+            margin-bottom: 15px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 1px solid #d8c9e0;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        .search-form button {
+            background: #4a235a;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .search-form button:hover {
+            background: #6b3b80;
+        }
+
+        .clear-search {
+            padding: 12px 18px;
+            background: #eee6f2;
+            color: #4a235a;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .jobs-section {
+            background: white;
+            margin-top: 22px;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .jobs-section h2 {
+            color: #4a235a;
+            margin-bottom: 18px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #4a235a;
+            color: white;
+            padding: 14px 10px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #eee5f2;
+            font-size: 13px;
+            vertical-align: middle;
+            line-height: 1.7;
+        }
+
+        tr:hover {
+            background: #faf7fc;
+        }
+
+        .job-title {
+            color: #4a235a;
+            font-weight: bold;
+        }
+
+        .company-name {
+            color: #777;
+        }
+
+        .company-logo {
+            width: 65px;
+            height: 55px;
+            object-fit: contain;
+            padding: 5px;
+            border: 1px solid #e8e0ed;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .logo-cell {
+            text-align: center;
+        }
+
+        .no-logo {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .status {
+            color: #23834a;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 110px;
+        }
+
+        .action-buttons a,
+        .action-buttons button {
+            display: block;
+            width: 100%;
+            padding: 9px 10px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .view-btn {
+            background: #73518c;
+        }
+
+        .save-btn {
+            background: #a18ab5;
+        }
+
+        .apply-btn {
+            background: #4a235a;
+        }
+
+        .action-buttons a:hover,
+        .action-buttons button:hover {
+            opacity: 0.85;
+        }
+
+        .empty-message {
+            padding: 25px;
+            text-align: center;
+            color: #777;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .header {
+                padding: 22px;
+            }
+
+            .welcome-section {
+                align-items: flex-start;
+            }
+
+            .quick-links {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>JobNexa</h1>
+        <p>Find the right opportunity for your career</p>
+    </div>
+
+    <div class="container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <div>
+                <h2>Welcome, {{ username }}!</h2>
+                <p>Explore the latest job opportunities and manage your applications.</p>
+            </div>
+
+            <div class="quick-links">
+                <a href="{% url 'saved_jobs' %}" class="saved-link">
+                    Saved Jobs
+                </a>
+
+                <a href="{% url 'my_applications' %}" class="applications-link">
+                    My Applications
+                </a>
+
+                <a href="{% url 'signout' %}" class="logout-link">
+                    Logout
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- Search Section -->
+        <section class="search-section">
+
+            <h3>Find Your Dream Job</h3>
+
+            <form method="GET"
+                  action="{% url 'jobseeker_home' %}"
+                  class="search-form">
+
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search by job title or company name..."
+                    value="{{ request.GET.q }}"
+                >
+
+                <button type="submit">Search Jobs</button>
+
+                <a href="{% url 'jobseeker_home' %}" class="clear-search">
+                    Clear
+                </a>
+
+            </form>
+
+        </section>
+
+
+        <!-- Latest Jobs Section -->
+        <section class="jobs-section">
+
+            <h2>Latest Job Notifications</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Job Title & Company</th>
+                            <th>Company Logo</th>
+                            <th>Role & Skills</th>
+                            <th>Location & Type</th>
+                            <th>Experience & Salary</th>
+                            <th>Deadline & Status</th>
+                            <th>Operations</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for job in jobs %}
+
+                        <tr>
+
+                            <!-- Job Title and Company -->
+                            
+                            <!-- Job Title, Company Name and Website -->
+                            <td>
+                                <span class="job-title">
+                                    {{ job.job_title }}
+                                </span>
+
+                                <br>
+
+                                <span class="company-name">
+                                    {{ job.company_name }}
+                                </span>
+
+                                <br>
+
+                                {% if job.company_url %}
+                                    <a href="{{ job.company_url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="company-website">
+                                        Visit Company Website
+                                    </a>
+                                {% else %}
+                                    <span>No Website Available</span>
+                                {% endif %}
+                            </td>
+
+                            <!-- Company Logo: Second Column -->
+                            <td class="logo-cell">
+
+                                {% if job.company_logo %}
+                                    <img
+                                        src="{{ job.company_logo }}"
+                                        alt="{{ job.company_name }} Logo"
+                                        class="company-logo"
+                                    >
+                                {% else %}
+                                    <span class="no-logo">No Logo</span>
+                                {% endif %}
+
+                            </td>
+
+                            <!-- Role and Skills -->
+                            <td>
+                                <strong>{{ job.job_role }}</strong>
+                                <br>
+                                {{ job.required_skills }}
+                            </td>
+
+
+                            <!-- Location and Employment Type -->
+                            <td>
+                                {{ job.job_location }}
+                                <br>
+                                {{ job.employment_type }}
+                            </td>
+
+
+                            <!-- Experience and Salary -->
+                            <td>
+                                {{ job.experience_required }}
+                                <br>
+                                {{ job.salary_package }}
+                            </td>
+
+
+                            <!-- Deadline and Status -->
+                            <td>
+                                {{ job.application_deadline|default:"Not specified" }}
+                                <br>
+                                <span class="status">
+                                    {{ job.job_status }}
+                                </span>
+                            </td>
+
+
+                            <!-- Operations -->
+                            <td>
+
+                                <div class="action-buttons">
+
+                                    <!-- View Details -->
+                                    <a
+                                        href="{% url 'jobseeker_job_details' job.id %}"
+                                        class="view-btn">
+                                        View Details
+                                    </a>
+
+
+                                    <!-- Save Job -->
+                                    <form
+                                        method="POST"
+                                        action="{% url 'save_job' job.id %}">
+
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="save-btn">
+                                            Save Job
+                                        </button>
+
+                                    </form>
+
+
+                                    <!-- Apply Now -->
+                                    <form
+                                        method="POST"
+                                        action="{% url 'apply_job' job.id %}">
+
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="apply-btn">
+                                            Apply Now
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="7" class="empty-message">
+                                No active jobs available at the moment.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- Footer -->
+    <div class="footer">
+        © 2026 JobNexa. All Rights Reserved.
+    </div>
+
+</body>
+</html>
